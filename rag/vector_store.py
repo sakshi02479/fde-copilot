@@ -51,9 +51,18 @@ class FDEVectorStore:
         return len(chunks)
 
     def search(self, query, top_k=3):
+        document_count = self.collection.count()
+
+        if document_count == 0:
+            return {
+                "documents": [[]],
+                "metadatas": [[]],
+                "distances": [[]],
+            }
+
         query_embedding = self.embedding_model.embed_query(query)
 
         return self.collection.query(
             query_embeddings=[query_embedding],
-            n_results=min(top_k, self.collection.count())
+            n_results=min(top_k, document_count),
         )
