@@ -1,0 +1,28 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local databases and checkpoints
+*.sqlite
+*.sqlite3
+*.db
+
+# ChromaDB local storage
+data/chroma_db/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# System files
+.DS_Store
+
+# Logs
+*.log

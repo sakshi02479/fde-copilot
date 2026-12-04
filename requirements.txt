@@ -1,0 +1,14 @@
+langgraph
+langgraph-checkpoint-sqlite
+langchain-google-genai
+langchain-core
+streamlit
+chromadb
+sentence-transformers
+python-dotenv
+pydantic
+requests
+psycopg[binary,pool]
+langgraph-checkpoint-postgres
+langchain-text-splitters
+pypdf

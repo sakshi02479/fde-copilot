@@ -1,0 +1,18 @@
+Customer A API Integration Documentation
+
+Authentication:
+The integration uses API key-based authentication.
+The customer must provide an updated API key before
+integration testing can begin.
+
+Integration prerequisites:
+1. Valid API credentials.
+2. API endpoint URL.
+3. Network access to the customer environment.
+
+Known issue:
+Authentication requests are currently failing because
+the API credentials need to be updated.
+
+Next step:
+Follow up with Customer A to obtain updated credentials.
