@@ -61,12 +61,26 @@ def execute_action_node(state: FDEAgentState):
             }
         }
 
-    task = next(
+    actionable_tasks = [
         task for task in state["scored_tasks"]
-        if task["task_id"] == "T001"
-    )
+        if task["is_actionable"]
+    ]
 
-    draft = create_follow_up_draft(task)
+    if not actionable_tasks:
+        return {
+            "action_result": {
+                "status": "skipped",
+                "reason": "No actionable tasks available to execute."
+            }
+        }
+
+    task = actionable_tasks[0]
+
+    draft = create_follow_up_draft(
+        task,
+        projects=state.get("projects"),
+        raw_tasks=state.get("tasks"),
+    )
 
     return {"action_result": draft}
 

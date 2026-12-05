@@ -1,4 +1,3 @@
-
 import os
 
 from dotenv import load_dotenv
@@ -10,6 +9,7 @@ load_dotenv()
 
 
 class FDEKnowledgeAssistant:
+    """RAG assistant answering technical FDE questions with source citations."""
 
     def __init__(self):
         self.retriever = FDERetriever()
@@ -22,10 +22,18 @@ class FDEKnowledgeAssistant:
             max_output_tokens=500,
         )
 
-    def ask(self, question: str):
+    def ask(
+        self,
+        question: str,
+        customer: str | None = None,
+        doc_type: str | None = None,
+    ) -> dict:
+        """Retrieve matching context (optionally scoped) and generate a grounded answer."""
         documents = self.retriever.retrieve(
             query=question,
             top_k=3,
+            customer=customer,
+            doc_type=doc_type,
         )
 
         if not documents:
@@ -35,7 +43,7 @@ class FDEKnowledgeAssistant:
             }
 
         context = "\n\n".join(
-            f"Source: {doc['source']}\n{doc['content']}"
+            f"Source: {doc['source']} (Customer: {doc['customer']}, Type: {doc['doc_type']})\n{doc['content']}"
             for doc in documents
         )
 
@@ -72,7 +80,7 @@ Answer:
 
         return {
             "answer": answer,
-            "sources": list({
+            "sources": sorted({
                 doc["source"] for doc in documents
             }),
         }
