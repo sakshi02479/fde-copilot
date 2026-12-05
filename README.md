@@ -30,17 +30,20 @@ It helps engineers answer three important questions:
 
 ### 1. Intelligent Dashboard
 - Overview of active projects and tasks.
+- "Today's Command Brief" answering daily focus, blockers, and next actions.
 - Task priority and deadline summaries.
 - Identification of overdue and upcoming tasks.
 
-### 2. AI-Powered Task Prioritization
+### 2. AI-Powered Task Prioritization & Workspace Persistence
 - Evaluates business priority and customer impact.
 - Considers deadline urgency.
 - Identifies task dependencies.
-- Provides explainable priority recommendations.
+- Provides explainable priority score breakdowns and recommendations.
+- Supports creating tasks/projects and updating task statuses persisted in SQLite (`WorkspaceStore`).
 
 ### 3. Knowledge Assistant (RAG)
-- Retrieves relevant information from technical documents.
+- Retrieves relevant information from technical documents (`.txt`, `.md`, `.pdf`).
+- Supports in-app document uploads, ChromaDB index management, and customer / document-type metadata filtering.
 - Uses ChromaDB for vector-based retrieval.
 - Uses Gemini to generate context-grounded answers.
 - Provides relevant source document references.
@@ -70,7 +73,7 @@ It helps engineers answer three important questions:
 | Embeddings | Gemini Embedding |
 | Vector Database | ChromaDB |
 | Retrieval | LangChain |
-| Workflow Checkpointing | SQLite |
+| Workflow Checkpointing & Workspace | SQLite |
 | Data Validation | Pydantic |
 | Configuration | Python dotenv / Streamlit Secrets |
 
@@ -84,16 +87,19 @@ The application consists of five major layers:
 4. **Knowledge Layer:** Document loading, chunking, embeddings and ChromaDB retrieval.
 5. **Action Layer:** Human approval, checkpointing and follow-up draft generation.
 
-See the architecture diagram in the project documentation.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system architecture diagram and [DAILY_PLAYBOOK.md](DAILY_PLAYBOOK.md) for the daily FDE onboarding and usage workflow.
 
 ## Project Structure
 
 ```text
 fde-copilot/
+├── .streamlit/
+│   └── config.toml
 ├── agents/
 │   └── task_agent.py
 ├── database/
-│   └── models.py
+│   ├── models.py
+│   └── store.py
 ├── data/
 │   ├── sample/
 │   └── uploads/
@@ -113,6 +119,8 @@ fde-copilot/
 ├── run_agent.py
 ├── requirements.txt
 ├── .env.example
+├── ARCHITECTURE.md
+├── DAILY_PLAYBOOK.md
 └── README.md
 ```
 

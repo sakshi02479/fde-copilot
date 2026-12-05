@@ -12,7 +12,9 @@ flowchart TD
 
     D --> G["LangGraph Workflow"]
     T --> TA["Task Intelligence Agent"]
+    T <--> DB[("SQLite Workspace Store")]
     K --> R["RAG Pipeline"]
+    K --> DL["Document Loader (.txt, .md, .pdf)"]
     A --> G
 
     G --> TA
@@ -20,13 +22,13 @@ flowchart TD
     G --> B["AI Daily Briefing"]
 
     TA --> P["Priority & Deadline Evaluation"]
-    P --> DB[("Task and Project Data")]
+    P --> DB
 
-    R --> DL["Document Loader"]
+    R --> DL
     DL --> TS["Text Splitter"]
     TS --> E["Gemini Embeddings"]
     E --> VS[("ChromaDB Vector Store")]
-    VS --> RET["Retriever"]
+    VS --> RET["Metadata-Scoped Retriever"]
     RET --> LLM["Gemini LLM"]
 
     B --> LLM
